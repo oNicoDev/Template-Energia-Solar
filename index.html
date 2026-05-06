@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SOLARA — Energia Solar do Brasil</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- ============= NAV ============= -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <a href="#" class="brand">
+          <span class="brand-mark"></span>
+          <span>SOLARA</span>
+        </a>
+        <div class="nav-links">
+          <a href="#servicos">Soluções</a>
+          <a href="#processo">Processo</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#calc">Simulador</a>
+          <a href="#faq">FAQ</a>
+        </div>
+        <div class="nav-cta">
+          <span class="lang">PT <span>•</span> EN</span>
+          <a href="#calc" class="btn btn-sun">Simular economia →</a>
+          <button class="menu-btn" aria-label="Menu">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path
+                d="M2 4h12M2 8h12M2 12h12"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ============= HERO ============= -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-grid"></div>
+      <div class="grain"></div>
+
+      <!-- sun badge -->
+      <div class="hero-badge" aria-hidden="true">
+        <svg class="ring-text" viewBox="0 0 200 200" width="200" height="200">
+          <defs>
+            <path
+              id="circ"
+              d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0" />
+          </defs>
+          <text
+            font-family="JetBrains Mono"
+            font-size="11"
+            fill="#1A1604"
+            letter-spacing="3">
+            <textPath href="#circ">
+              ENERGIA LIMPA · ECONOMIA REAL · DESDE 2014 ·
+            </textPath>
+          </text>
+        </svg>
+        <div class="core">SOL<br />+25 anos<br /><small>GARANTIA</small></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-meta">
+          <span class="dot"></span>
+          <span class="mono">EST. 2014 — SÃO PAULO, BRASIL</span>
+          <span style="opacity: 0.4">/</span>
+          <span class="mono">+12.000 INSTALAÇÕES</span>
+        </div>
+
+        <h1 class="hero-h1">
+          <span class="line"><span>A energia que</span></span>
+          <span class="line"
+            ><span>vem do <em>sol</em>,</span></span
+          >
+          <span class="line"
+            ><span><span class="ring">feita</span> para o</span></span
+          >
+          <span class="line"><span>seu telhado.</span></span>
+        </h1>
+
+        <div class="hero-body">
+          <p class="hero-lede">
+            Projetamos, fabricamos e instalamos sistemas fotovoltaicos sob
+            medida para residências, indústrias e fazendas em todo o Brasil.
+            Energia limpa, contas menores, retorno em até 4 anos.
+          </p>
+          <div class="hero-actions">
+            <span class="hero-tag">→ Pronto em 14 dias úteis</span>
+            <div class="row">
+              <a href="#calc" class="btn btn-cream">Simulação gratuita</a>
+              <a href="#servicos" class="btn btn-ghost">Ver soluções</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= TICKER ============= -->
+    <div class="ticker">
+      <div class="ticker-track">
+        <span class="ticker-item"
+          ><span class="star">✦</span> Energia <em>solar</em> sob medida</span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> Para residências, comércios e
+          indústrias</span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> Garantia de <em>25 anos</em></span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> Financiamento em até 96x</span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> <em>Zero</em> entrada</span
+        >
+        <!-- duplicate for seamless loop -->
+        <span class="ticker-item"
+          ><span class="star">✦</span> Energia <em>solar</em> sob medida</span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> Para residências, comércios e
+          indústrias</span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> Garantia de <em>25 anos</em></span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> Financiamento em até 96x</span
+        >
+        <span class="ticker-item"
+          ><span class="star">✦</span> <em>Zero</em> entrada</span
+        >
+      </div>
+    </div>
+
+    <!-- ============= METRICS ============= -->
+    <section class="metrics">
+      <div class="container">
+        <div class="metrics-head reveal">
+          <div>
+            <div class="metrics-eyebrow">⌁ 01 — IMPACTO</div>
+            <h2 class="metrics-h2">
+              Números que <em>brilham</em><br />mais que o sol.
+            </h2>
+          </div>
+          <p class="metrics-sub">
+            Mais de uma década gerando energia limpa, economia real e
+            independência energética para milhares de famílias e empresas
+            brasileiras.
+          </p>
+        </div>
+        <div class="metrics-grid reveal stagger">
+          <div class="metric">
+            <span class="metric-tag">[01]</span>
+            <div class="metric-num">
+              <em><span data-target="12">0</span></em
+              >k<small>+</small>
+            </div>
+            <div class="metric-label">
+              Sistemas instalados em todo território nacional
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-tag">[02]</span>
+            <div class="metric-num">
+              <span data-target="340">0</span><small>MW</small>
+            </div>
+            <div class="metric-label">
+              Potência total instalada e monitorada em tempo real
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-tag">[03]</span>
+            <div class="metric-num">
+              <em>R$</em><span data-target="1.8">0</span><small>bi</small>
+            </div>
+            <div class="metric-label">
+              Economizados pelos nossos clientes na conta de luz
+            </div>
+          </div>
+          <div class="metric">
+            <span class="metric-tag">[04]</span>
+            <div class="metric-num">
+              <span data-target="98">0</span><small>%</small>
+            </div>
+            <div class="metric-label">
+              De clientes que recomendam a SOLARA aos amigos
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= SERVICES ============= -->
+    <section class="services" id="servicos">
+      <div class="container">
+        <div class="services-head reveal">
+          <div>
+            <div class="metrics-eyebrow">⌁ 02 — SOLUÇÕES</div>
+            <h2 class="metrics-h2">
+              Soluções para <em>cada</em><br />tipo de telhado.
+            </h2>
+          </div>
+          <p class="metrics-sub">
+            Do apartamento ao agronegócio — projetamos sistemas fotovoltaicos
+            que cabem no seu consumo, no seu espaço e no seu bolso.
+          </p>
+        </div>
+
+        <div class="services-grid reveal stagger">
+          <article class="service-card wide reveal">
+            <div>
+              <div class="svc-num">01 / RESIDENCIAL</div>
+              <h3 class="svc-title">
+                Energia <em>em casa</em>,<br />economia para sempre.
+              </h3>
+              <p class="svc-desc">
+                Sistemas fotovoltaicos para casas e apartamentos. Reduza até 95%
+                da sua conta de luz, com instalação rápida e financiamento em
+                até 96 vezes.
+              </p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags">
+                <span class="svc-tag">CASA</span
+                ><span class="svc-tag">APTO</span
+                ><span class="svc-tag">CONDOMÍNIO</span>
+              </div>
+              <div class="svc-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path
+                    d="M4 14L14 4M14 4H6M14 4v8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="svc-visual sun">RESIDENTIAL ROOF</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <div class="svc-num">02 / EMPRESARIAL</div>
+              <h3 class="svc-title">
+                Para <em>empresas</em><br />que pensam à frente.
+              </h3>
+              <p class="svc-desc">
+                Reduza custos operacionais e zere a tarifa de demanda. Crédito
+                energético, monitoramento 24/7 e ESG real para o seu negócio.
+              </p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags">
+                <span class="svc-tag">B2B</span><span class="svc-tag">ESG</span>
+              </div>
+              <div class="svc-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path
+                    d="M4 14L14 4M14 4H6M14 4v8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="svc-visual">COMMERCIAL ROOFTOP</div>
+          </article>
+
+          <article class="service-card reveal">
+            <div>
+              <div class="svc-num">03 / RURAL</div>
+              <h3 class="svc-title">
+                Para o <em>campo</em>,<br />do alvorecer ao pôr.
+              </h3>
+              <p class="svc-desc">
+                Sistemas robustos para fazendas, irrigação solar e bombeamento.
+                Linha agro com financiamento Plano Safra e suporte rural
+                especializado.
+              </p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags">
+                <span class="svc-tag">AGRO</span
+                ><span class="svc-tag">PRONAF</span>
+              </div>
+              <div class="svc-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path
+                    d="M4 14L14 4M14 4H6M14 4v8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="svc-visual rust">FIELD INSTALLATION</div>
+          </article>
+
+          <article class="service-card wide reveal">
+            <div>
+              <div class="svc-num">04 / ARMAZENAMENTO</div>
+              <h3 class="svc-title">Baterias<br />para a <em>noite</em>.</h3>
+              <p class="svc-desc">
+                Sistemas híbridos com baterias de lítio. Energia mesmo quando
+                falta luz — autonomia, segurança e tranquilidade total.
+              </p>
+            </div>
+            <div class="svc-foot">
+              <div class="svc-tags">
+                <span class="svc-tag">LiFePO4</span
+                ><span class="svc-tag">BACKUP</span>
+              </div>
+              <div class="svc-arrow">
+                <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+                  <path
+                    d="M4 14L14 4M14 4H6M14 4v8"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round" />
+                </svg>
+              </div>
+            </div>
+            <div class="svc-visual">BATTERY MODULE</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= PROCESS ============= -->
+    <section class="process" id="processo">
+      <div class="container">
+        <div class="process-head reveal">
+          <div>
+            <div class="metrics-eyebrow" style="color: var(--sun)">
+              ⌁ 03 — PROCESSO
+            </div>
+            <h2 class="metrics-h2">
+              Da consulta<br />ao <em>primeiro</em> kWh.
+            </h2>
+          </div>
+          <p class="metrics-sub">
+            Um processo claro, sem surpresas e com prazos garantidos. Você
+            acompanha cada etapa pelo nosso app — da visita técnica ao primeiro
+            raio de sol.
+          </p>
+        </div>
+
+        <div class="steps reveal stagger">
+          <div class="step">
+            <div class="step-num">01</div>
+            <h4 class="step-title">Diagnóstico</h4>
+            <p class="step-desc">
+              Visita técnica gratuita, análise da conta de luz e estudo solar do
+              seu telhado em até 48h.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-num">02</div>
+            <h4 class="step-title">Projeto</h4>
+            <p class="step-desc">
+              Engenharia personalizada, simulação 3D, escolha de equipamentos e
+              proposta transparente.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-num">03</div>
+            <h4 class="step-title">Instalação</h4>
+            <p class="step-desc">
+              Equipe própria certificada, instalação em 1–3 dias e homologação
+              junto à concessionária.
+            </p>
+          </div>
+          <div class="step">
+            <div class="step-num">04</div>
+            <h4 class="step-title">Geração</h4>
+            <p class="step-desc">
+              Sua usina conectada, app de monitoramento ativo e suporte 24/7
+              pelos próximos 25 anos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= PROJECTS ============= -->
+    <section class="showcase" id="projetos">
+      <div class="container">
+        <div class="showcase-head reveal">
+          <div>
+            <div class="metrics-eyebrow">⌁ 04 — PROJETOS</div>
+            <h2 class="metrics-h2">
+              Histórias de quem<br />já <em>colhe sol</em>.
+            </h2>
+          </div>
+          <a href="#" class="btn btn-ghost">Ver todos os projetos →</a>
+        </div>
+        <div class="projects reveal stagger">
+          <div class="project reveal">
+            <div class="project-bg"></div>
+            <span class="project-tag">★ Fazenda Aurora · Goiás</span>
+            <span class="project-placeholder"
+              >PROJECT IMAGE — fazenda com painéis solares</span
+            >
+            <h3 class="project-title">
+              450 kWp irrigando<br />2.300 hectares de soja<br />sem tarifa de
+              pico.
+            </h3>
+            <div class="project-meta">
+              <span>2024</span><span>RURAL</span><span>R$ 2.4M ECON.</span>
+            </div>
+          </div>
+          <div class="project alt reveal">
+            <div class="project-bg"></div>
+            <span class="project-tag">★ Família Tanaka · Curitiba</span>
+            <span class="project-placeholder"
+              >PROJECT IMAGE — casa com telhado solar</span
+            >
+            <h3 class="project-title">
+              Conta de luz<br />de R$840 →
+              <em style="color: var(--sun); font-style: italic">R$48</em>.
+            </h3>
+            <div class="project-meta">
+              <span>2025</span><span>RESIDENCIAL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= TESTIMONIAL ============= -->
+    <section class="testi">
+      <div class="container">
+        <div class="testi-grid">
+          <div class="testi-img reveal">
+            <span class="testi-img-tag">CLIENTE 2024</span>
+          </div>
+          <div class="reveal">
+            <div class="metrics-eyebrow">⌁ DEPOIMENTO</div>
+            <span class="testi-mark">"</span>
+            <p class="testi-quote">
+              A SOLARA não vendeu placa — ela me devolveu o <em>controle</em> da
+              minha conta de luz. Em 3 anos pago o sistema; depois disso, é
+              energia <em>de graça</em> por mais duas décadas.
+            </p>
+            <div class="testi-author">
+              <div class="avatar"></div>
+              <div>
+                <div class="testi-name">André Camargo</div>
+                <div class="testi-role">PRODUTOR RURAL · GO · 312 KWP</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= CALCULATOR ============= -->
+    <section class="calc" id="calc">
+      <div class="container">
+        <div class="calc-grid">
+          <div class="reveal">
+            <div class="metrics-eyebrow">⌁ 05 — SIMULADOR</div>
+            <h2 class="calc-h2">Quanto você pode<br /><em>economizar</em>?</h2>
+            <p class="calc-sub">
+              Simule em 30 segundos. Você descobre seu potencial de geração,
+              tempo de retorno e financiamento ideal — sem cadastro, sem ligação
+              chata depois.
+            </p>
+            <ul class="calc-list">
+              <li>Cálculo baseado na sua região e consumo real</li>
+              <li>Projeção de 25 anos com inflação tarifária</li>
+              <li>Opções de financiamento de 6 bancos parceiros</li>
+              <li>PDF detalhado enviado por e-mail (opcional)</li>
+            </ul>
+          </div>
+
+          <div class="calc-card reveal">
+            <div class="calc-tabs">
+              <button class="calc-tab active" data-tab="res">
+                Residencial
+              </button>
+              <button class="calc-tab" data-tab="com">Comercial</button>
+              <button class="calc-tab" data-tab="rur">Rural</button>
+            </div>
+
+            <div class="field">
+              <label>Conta de luz mensal</label>
+              <div class="slider-row">
+                <span class="val">R$ <em id="bill-val">650</em></span>
+                <input
+                  type="range"
+                  id="bill"
+                  min="200"
+                  max="5000"
+                  value="650"
+                  step="50" />
+              </div>
+            </div>
+
+            <div class="field">
+              <label>Estado / Região</label>
+              <input class="field-input" type="text" value="São Paulo (SP)" />
+            </div>
+
+            <div class="field">
+              <label>Tipo de telhado</label>
+              <div
+                style="
+                  display: flex;
+                  gap: 8px;
+                  flex-wrap: wrap;
+                  margin-top: 6px;
+                ">
+                <button
+                  class="svc-tag"
+                  style="
+                    cursor: pointer;
+                    background: var(--sun);
+                    color: #1a1604;
+                    border-color: var(--sun);
+                  ">
+                  Cerâmico
+                </button>
+                <button class="svc-tag" style="cursor: pointer">
+                  Metálico
+                </button>
+                <button class="svc-tag" style="cursor: pointer">Laje</button>
+                <button class="svc-tag" style="cursor: pointer">Solo</button>
+              </div>
+            </div>
+
+            <div class="calc-result">
+              <div class="calc-result-item">
+                <div class="lbl">Economia/mês</div>
+                <div class="num">R$ <span id="r-month">585</span></div>
+              </div>
+              <div class="calc-result-item">
+                <div class="lbl">Retorno</div>
+                <div class="num">
+                  <span id="r-back">3.8</span><small>anos</small>
+                </div>
+              </div>
+              <div class="calc-result-item">
+                <div class="lbl">Sistema indicado</div>
+                <div class="num">
+                  <span id="r-kwp">5.2</span><small>kWp</small>
+                </div>
+              </div>
+              <div class="calc-result-item">
+                <div class="lbl">CO₂ evitado/ano</div>
+                <div class="num">
+                  <span id="r-co2">3.1</span><small>ton</small>
+                </div>
+              </div>
+            </div>
+
+            <button class="btn btn-sun">Receber proposta detalhada →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= FAQ ============= -->
+    <section class="faq" id="faq">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="reveal">
+            <div class="metrics-eyebrow">⌁ 06 — DÚVIDAS</div>
+            <h2 class="metrics-h2">Pergun-<br />tas <em>frequentes</em>.</h2>
+            <p class="metrics-sub" style="margin-top: 32px">
+              Não achou sua dúvida? Fale com um especialista no WhatsApp — tempo
+              médio de resposta: 4 minutos.
+            </p>
+            <a href="#" class="btn btn-ghost" style="margin-top: 24px"
+              >Falar no WhatsApp →</a
+            >
+          </div>
+          <div class="faq-list reveal">
+            <div class="faq-item open">
+              <div class="faq-q">
+                Em quanto tempo o sistema se paga?<span class="plus">+</span>
+              </div>
+              <div class="faq-a">
+                No Brasil, o retorno médio fica entre 3 e 5 anos, dependendo da
+                sua região, consumo e tarifa local. Após o payback, você gera
+                energia gratuita pelos 20 anos restantes da garantia dos
+                painéis.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                Funciona em dias nublados?<span class="plus">+</span>
+              </div>
+              <div class="faq-a">
+                Sim — os painéis funcionam com luz difusa, gerando entre 10% e
+                25% da capacidade nominal em dias nublados. O dimensionamento já
+                considera a média anual da sua região.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                E quando falta luz na rua?<span class="plus">+</span>
+              </div>
+              <div class="faq-a">
+                Sistemas tradicionais on-grid desligam por segurança. Para
+                autonomia em quedas de energia, oferecemos sistemas híbridos com
+                baterias de lítio (linha 04 — Armazenamento).
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                Quais as garantias?<span class="plus">+</span>
+              </div>
+              <div class="faq-a">
+                Painéis: 25 anos de geração. Inversores: 10 anos. Estrutura: 12
+                anos. Mão de obra SOLARA: 5 anos. Tudo registrado em contrato e
+                seguro associado.
+              </div>
+            </div>
+            <div class="faq-item">
+              <div class="faq-q">
+                Posso financiar?<span class="plus">+</span>
+              </div>
+              <div class="faq-a">
+                Sim — em até 96x sem entrada, com 6 bancos parceiros (BV,
+                Santander, Sicredi, BNDES, Banco do Brasil e Galápagos Capital).
+                A parcela costuma ser menor que a economia gerada.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= CTA BIG ============= -->
+    <section class="cta-big">
+      <div class="container">
+        <h2>
+          Seu telhado já é<br />uma <em>usina</em> — só<br />falta acendê-la.
+        </h2>
+        <p class="cta-big-sub">
+          Visita técnica gratuita, projeto em 48h e instalação em 14 dias.
+          Comece agora.
+        </p>
+        <div class="cta-big-actions">
+          <a href="#calc" class="btn btn-sun">Simular minha economia →</a>
+          <a href="#" class="btn btn-ghost">Falar com especialista</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============= FOOTER ============= -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div>
+            <div class="footer-brand">
+              <span class="brand-mark"></span>SOLARA
+            </div>
+            <p class="footer-tag">
+              Energia solar projetada e instalada por gente que ama o sol — e
+              respeita o seu bolso. CNPJ 32.114.778/0001-44.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Empresa</h4>
+            <ul>
+              <li><a href="#">Sobre</a></li>
+              <li><a href="#">Manifesto</a></li>
+              <li><a href="#">Carreiras</a></li>
+              <li><a href="#">Imprensa</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Soluções</h4>
+            <ul>
+              <li><a href="#">Residencial</a></li>
+              <li><a href="#">Empresarial</a></li>
+              <li><a href="#">Rural</a></li>
+              <li><a href="#">Armazenamento</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Contato</h4>
+            <ul>
+              <li><a href="#">contato@solara.com.br</a></li>
+              <li><a href="#">+55 11 4002-8922</a></li>
+              <li><a href="#">Instagram</a></li>
+              <li><a href="#">LinkedIn</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-mega">SOL<em>A</em>RA</div>
+        <div
+          class="footer-bottom container"
+          style="padding-left: 0; padding-right: 0">
+          <div>© 2026 SOLARA ENERGIA SOLAR · TODOS OS DIREITOS RESERVADOS</div>
+          <div style="display: flex; gap: 24px">
+            <a href="#">PRIVACIDADE</a><a href="#">TERMOS</a
+            ><a href="#">COOKIES</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- React + Babel -->
+    <script
+      src="https://unpkg.com/react@18.3.1/umd/react.development.js"
+      integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L"
+      crossorigin="anonymous"></script>
+    <script
+      src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js"
+      integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm"
+      crossorigin="anonymous"></script>
+    <script
+      src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js"
+      integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y"
+      crossorigin="anonymous"></script>
+
+    <!-- Tweaks panel shell (shared) -->
+    <script type="text/babel" src="tweaks-panel.jsx"></script>
+
+    <!-- Page interactions -->
+    <script src="interactions.js"></script>
+
+    <!-- SOLARA-specific tweaks app -->
+    <div id="tweaks-root"></div>
+    <script type="text/babel" src="solara-tweaks.jsx"></script>
+  </body>
+</html>
