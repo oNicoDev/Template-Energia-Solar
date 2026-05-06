@@ -1,0 +1,1149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>SOLARA — Energia Solar do Brasil</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..800&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:        #0E0F0C;
+    --bg-2:      #14160F;
+    --cream:     #F5EFE3;
+    --cream-2:   #E8E0CD;
+    --moss:      #2A3A2C;
+    --moss-2:    #1B2620;
+    --sun:       #F2C94C;
+    --sun-2:     #E8A93A;
+    --rust:      #C95B3A;
+    --line:      rgba(245,239,227,0.14);
+    --line-2:    rgba(245,239,227,0.07);
+    --muted:     rgba(245,239,227,0.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:var(--bg);color:var(--cream);font-family:'Inter Tight',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:0.02em}
+  .display{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144,"SOFT" 30;letter-spacing:-0.025em;line-height:0.92}
+  .container{max-width:1440px;margin:0 auto;padding:0 32px}
+  @media(max-width:720px){.container{padding:0 20px}}
+
+  /* ====== NAV ====== */
+  .nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(14,15,12,0.65);border-bottom:1px solid var(--line-2)}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px;padding:0 32px;max-width:1440px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:10px;font-family:'Fraunces',serif;font-weight:600;font-size:22px;letter-spacing:-0.01em}
+  .brand-mark{width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #FFE48A 0%, var(--sun) 45%, var(--sun-2) 100%);box-shadow:0 0 30px rgba(242,201,76,0.45);position:relative}
+  .brand-mark::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px dashed rgba(242,201,76,0.4);animation:spin 28s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .nav-links{display:flex;gap:34px;font-size:13.5px;color:var(--cream-2)}
+  .nav-links a{position:relative;padding:6px 0;transition:color .2s}
+  .nav-links a:hover{color:var(--sun)}
+  .nav-cta{display:flex;align-items:center;gap:14px}
+  .lang{font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace}
+  .lang span{color:var(--sun)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:500;border:1px solid transparent;cursor:pointer;transition:all .25s;background:transparent;color:inherit;font-family:inherit;white-space:nowrap}
+  .btn-sun{background:var(--sun);color:#1A1604;border-color:var(--sun)}
+  .btn-sun:hover{background:#FFD865;transform:translateY(-1px)}
+  .btn-ghost{border-color:var(--line);color:var(--cream)}
+  .btn-ghost:hover{border-color:var(--sun);color:var(--sun)}
+  .btn-cream{background:var(--cream);color:#0E0F0C}
+  .btn-cream:hover{background:#fff}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);width:42px;height:42px;border-radius:50%;color:var(--cream);cursor:pointer;align-items:center;justify-content:center}
+  @media(max-width:900px){
+    .nav-links,.lang{display:none}
+    .menu-btn{display:flex}
+  }
+
+  /* ====== HERO ====== */
+  .hero{position:relative;min-height:100vh;padding:128px 0 60px;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(ellipse 70% 50% at 80% 30%, rgba(242,201,76,0.18), transparent 60%),
+    radial-gradient(ellipse 60% 60% at 20% 80%, rgba(42,58,44,0.5), transparent 60%);
+  }
+  .grain{position:absolute;inset:0;opacity:.5;mix-blend-mode:overlay;pointer-events:none;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/></svg>")}
+  .hero-grid{position:absolute;inset:0;z-index:1;
+    background-image:
+      linear-gradient(to right, rgba(245,239,227,0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245,239,227,0.04) 1px, transparent 1px);
+    background-size:80px 80px;
+    mask-image:radial-gradient(ellipse 60% 50% at 50% 50%, black 30%, transparent 80%);
+  }
+  .hero-inner{position:relative;z-index:2}
+  .hero-meta{display:flex;align-items:center;gap:18px;margin-bottom:48px;font-size:12px;color:var(--muted)}
+  .hero-meta .dot{width:6px;height:6px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px var(--sun)}
+  .hero-h1{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144,"SOFT" 50;font-weight:400;font-size:clamp(56px, 11vw, 168px);line-height:0.88;letter-spacing:-0.035em;margin-bottom:42px}
+  .hero-h1 em{font-style:italic;font-variation-settings:"opsz" 144,"SOFT" 100;font-weight:300;color:var(--sun)}
+  .hero-h1 .ring{position:relative;display:inline-block}
+  .hero-h1 .ring::after{content:"";position:absolute;left:-2%;right:-2%;top:50%;height:1.1em;border:1px solid rgba(242,201,76,0.4);border-radius:50%;transform:translateY(-50%) rotate(-3deg);pointer-events:none}
+  .hero-body{display:grid;grid-template-columns:1.1fr 1fr;gap:60px;align-items:end;margin-top:60px}
+  .hero-lede{font-size:18px;line-height:1.55;color:var(--cream-2);max-width:520px}
+  .hero-actions{display:flex;flex-direction:column;gap:18px;align-items:flex-end;text-align:right}
+  .hero-actions .row{display:flex;gap:10px}
+  .hero-tag{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);font-family:'JetBrains Mono',monospace}
+  @media(max-width:900px){
+    .hero-body{grid-template-columns:1fr;gap:32px}
+    .hero-actions{align-items:flex-start;text-align:left}
+  }
+
+  /* sun badge top right */
+  .hero-badge{position:absolute;top:140px;right:48px;z-index:3;width:148px;height:148px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #FFE48A, var(--sun) 50%, var(--sun-2) 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 80px rgba(242,201,76,0.4);animation:float 6s ease-in-out infinite}
+  .hero-badge .ring-text{position:absolute;inset:-26px;animation:spin 22s linear infinite}
+  .hero-badge .core{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:20px;color:#1A1604;text-align:center;line-height:1}
+  .hero-badge .core small{display:block;font-family:'JetBrains Mono',monospace;font-size:9px;letter-spacing:0.12em;font-style:normal;margin-top:4px;opacity:.7}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @media(max-width:900px){.hero-badge{width:96px;height:96px;top:96px;right:20px}.hero-badge .core{font-size:13px}}
+
+  /* ====== TICKER ====== */
+  .ticker{border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;background:var(--bg-2);padding:18px 0;position:relative;z-index:5}
+  .ticker-track{display:flex;gap:60px;animation:tick 50s linear infinite;white-space:nowrap;width:max-content}
+  .ticker-item{display:inline-flex;align-items:center;gap:14px;font-family:'Fraunces',serif;font-weight:400;font-size:30px;color:var(--cream-2)}
+  .ticker-item .star{color:var(--sun);font-size:20px}
+  .ticker-item em{font-style:italic;color:var(--sun);font-weight:300}
+  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+  /* ====== METRICS ====== */
+  .metrics{padding:120px 0 100px;border-bottom:1px solid var(--line)}
+  .metrics-head{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-bottom:80px;align-items:end}
+  .metrics-eyebrow{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--sun);margin-bottom:20px}
+  .metrics-h2{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144;font-weight:400;font-size:clamp(40px, 6vw, 72px);line-height:1;letter-spacing:-0.025em}
+  .metrics-h2 em{font-style:italic;color:var(--sun);font-weight:300}
+  .metrics-sub{color:var(--cream-2);font-size:16px;line-height:1.55;max-width:440px}
+  .metrics-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  .metric{padding:36px 24px 36px 0;border-right:1px solid var(--line);position:relative}
+  .metric:last-child{border-right:none;padding-right:0}
+  .metric-num{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144,"SOFT" 80;font-weight:300;font-size:clamp(56px, 8vw, 92px);line-height:0.95;letter-spacing:-0.035em;color:var(--cream)}
+  .metric-num em{font-style:italic;color:var(--sun)}
+  .metric-num small{font-size:0.4em;color:var(--muted);font-family:'Inter Tight',sans-serif;font-weight:400;font-style:normal;margin-left:4px;vertical-align:top}
+  .metric-label{margin-top:18px;font-size:13px;color:var(--cream-2);line-height:1.45;max-width:200px}
+  .metric-tag{position:absolute;top:36px;right:24px;font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted)}
+  .metric:last-child .metric-tag{right:0}
+  @media(max-width:900px){
+    .metrics-head{grid-template-columns:1fr}
+    .metrics-grid{grid-template-columns:1fr 1fr}
+    .metric{border-right:none;border-bottom:1px solid var(--line);padding-right:0}
+    .metric:nth-child(odd){border-right:1px solid var(--line);padding-right:24px}
+    .metric:nth-child(2n) .metric-tag{right:0}
+  }
+
+  /* ====== SERVICES ====== */
+  .services{padding:120px 0 80px;position:relative}
+  .services-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:64px;gap:40px;flex-wrap:wrap}
+  .services-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+  .service-card{grid-column:span 4;background:var(--bg-2);border:1px solid var(--line);border-radius:24px;padding:32px;position:relative;overflow:hidden;transition:all .35s;cursor:pointer;min-height:380px;display:flex;flex-direction:column;justify-content:space-between}
+  .service-card.wide{grid-column:span 8}
+  .service-card:hover{border-color:var(--sun);transform:translateY(-4px)}
+  .service-card:hover .svc-arrow{background:var(--sun);color:#1A1604;transform:rotate(-45deg)}
+  .svc-num{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.12em}
+  .svc-title{font-family:'Fraunces',serif;font-weight:400;font-size:34px;line-height:1.05;letter-spacing:-0.02em;margin:24px 0 16px}
+  .svc-title em{font-style:italic;color:var(--sun);font-weight:300}
+  .svc-desc{font-size:14.5px;color:var(--cream-2);line-height:1.55;max-width:380px}
+  .svc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:28px}
+  .svc-tags{display:flex;gap:8px;flex-wrap:wrap}
+  .svc-tag{font-size:11px;font-family:'JetBrains Mono',monospace;padding:5px 10px;border:1px solid var(--line);border-radius:999px;color:var(--cream-2)}
+  .svc-arrow{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .35s}
+  /* visual placeholder */
+  .svc-visual{position:absolute;inset:auto -40px -40px auto;width:55%;height:55%;border-radius:24px;background:
+    repeating-linear-gradient(45deg, rgba(245,239,227,0.04) 0 8px, transparent 8px 16px),
+    linear-gradient(135deg, var(--moss-2), var(--moss));
+    border:1px solid var(--line);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);letter-spacing:0.1em;
+    text-transform:uppercase
+  }
+  .svc-visual.sun{background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0 6px, transparent 6px 14px),
+    linear-gradient(135deg, var(--sun), var(--sun-2));
+    color:#1A1604}
+  .svc-visual.rust{background:
+    repeating-linear-gradient(-45deg, rgba(245,239,227,0.06) 0 8px, transparent 8px 18px),
+    linear-gradient(135deg, var(--rust), #8B3D24);}
+  .service-card.wide .svc-visual{width:42%;height:75%}
+  @media(max-width:1100px){.service-card{grid-column:span 6}.service-card.wide{grid-column:span 6}}
+  @media(max-width:700px){.service-card,.service-card.wide{grid-column:span 12;min-height:340px}}
+
+  /* ====== PROCESS ====== */
+  .process{padding:120px 0;border-top:1px solid var(--line);background:linear-gradient(to bottom, var(--bg) 0%, var(--moss-2) 100%)}
+  .process-head{margin-bottom:80px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:48px 24px 24px 0;border-right:1px solid var(--line);position:relative;min-height:280px;display:flex;flex-direction:column}
+  .step:last-child{border-right:none}
+  .step-num{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144;font-weight:300;font-size:120px;line-height:1;letter-spacing:-0.04em;color:var(--cream);margin-bottom:auto}
+  .step-num::after{content:".";color:var(--sun)}
+  .step-title{font-family:'Fraunces',serif;font-size:22px;font-weight:500;letter-spacing:-0.01em;margin:24px 0 12px}
+  .step-desc{font-size:13.5px;color:var(--cream-2);line-height:1.55;max-width:240px}
+  @media(max-width:900px){
+    .process-head{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .step{border-right:none;border-bottom:1px solid var(--line)}
+    .step:nth-child(odd){border-right:1px solid var(--line)}
+  }
+
+  /* ====== PROJECT SHOWCASE ====== */
+  .showcase{padding:120px 0;border-top:1px solid var(--line)}
+  .showcase-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:60px;gap:40px;flex-wrap:wrap}
+  .projects{display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+  .project{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);min-height:520px;display:flex;flex-direction:column;justify-content:flex-end;padding:32px;cursor:pointer;transition:transform .4s}
+  .project:hover{transform:translateY(-4px)}
+  .project-bg{position:absolute;inset:0;background:
+    repeating-linear-gradient(135deg, rgba(0,0,0,0.15) 0 14px, transparent 14px 28px),
+    linear-gradient(160deg, var(--moss) 0%, #4A6B3F 50%, var(--moss-2) 100%);}
+  .project.alt .project-bg{background:
+    repeating-linear-gradient(120deg, rgba(0,0,0,0.18) 0 12px, transparent 12px 24px),
+    linear-gradient(180deg, #5C6B4D 0%, #2D3B2A 100%);}
+  .project-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(14,15,12,0.8), transparent 50%)}
+  .project-tag{position:absolute;top:24px;left:24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;padding:6px 12px;background:rgba(14,15,12,0.5);border:1px solid var(--line);border-radius:999px;backdrop-filter:blur(6px)}
+  .project-placeholder{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-family:'JetBrains Mono',monospace;font-size:11px;color:rgba(245,239,227,0.4);letter-spacing:0.16em;text-transform:uppercase}
+  .project-title{position:relative;font-family:'Fraunces',serif;font-weight:400;font-size:38px;line-height:1.05;letter-spacing:-0.02em;max-width:480px}
+  .project-meta{position:relative;display:flex;gap:24px;margin-top:18px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--cream-2);letter-spacing:0.08em;text-transform:uppercase}
+  .project-meta span::before{content:"› ";color:var(--sun)}
+  @media(max-width:900px){.projects{grid-template-columns:1fr}}
+
+  /* ====== TESTIMONIAL ====== */
+  .testi{padding:120px 0;border-top:1px solid var(--line);background:var(--bg-2);position:relative;overflow:hidden}
+  .testi::before{content:"";position:absolute;top:-100px;right:-100px;width:400px;height:400px;border-radius:50%;background:radial-gradient(circle, rgba(242,201,76,0.1), transparent 70%)}
+  .testi-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:80px;align-items:center;position:relative}
+  .testi-quote{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144,"SOFT" 60;font-weight:300;font-size:clamp(28px,3.4vw,44px);line-height:1.15;letter-spacing:-0.02em}
+  .testi-quote em{font-style:italic;color:var(--sun)}
+  .testi-mark{font-family:'Fraunces',serif;font-style:italic;font-size:120px;color:var(--sun);line-height:0.5;display:block;margin-bottom:-20px}
+  .testi-author{margin-top:36px;display:flex;align-items:center;gap:16px;padding-top:24px;border-top:1px solid var(--line)}
+  .avatar{width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg, var(--rust), #8B3D24);border:1px solid var(--line);position:relative;overflow:hidden}
+  .avatar::after{content:"AC";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:'Fraunces',serif;font-weight:600;font-size:18px;color:var(--cream)}
+  .testi-name{font-size:15px;font-weight:500}
+  .testi-role{font-size:12.5px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:2px}
+  .testi-img{aspect-ratio:4/5;border-radius:24px;background:
+    repeating-linear-gradient(135deg, rgba(245,239,227,0.05) 0 10px, transparent 10px 20px),
+    linear-gradient(160deg, var(--moss) 0%, var(--moss-2) 100%);
+    border:1px solid var(--line);position:relative;overflow:hidden}
+  .testi-img::after{content:"PORTRAIT — fazendeiro com painéis";position:absolute;bottom:24px;left:24px;font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:rgba(245,239,227,0.5)}
+  .testi-img-tag{position:absolute;top:24px;right:24px;background:var(--sun);color:#1A1604;padding:8px 14px;border-radius:999px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500}
+  @media(max-width:900px){.testi-grid{grid-template-columns:1fr;gap:48px}}
+
+  /* ====== CALC / CTA ====== */
+  .calc{padding:120px 0;border-top:1px solid var(--line)}
+  .calc-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start}
+  .calc-h2{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144;font-weight:400;font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-0.025em}
+  .calc-h2 em{font-style:italic;color:var(--sun);font-weight:300}
+  .calc-sub{margin-top:24px;color:var(--cream-2);font-size:16px;line-height:1.55;max-width:440px}
+  .calc-list{margin-top:36px;display:flex;flex-direction:column;gap:10px}
+  .calc-list li{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--cream-2);list-style:none}
+  .calc-list li::before{content:"";width:18px;height:18px;border-radius:50%;background:var(--sun);position:relative;flex-shrink:0;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'><path d='M5 9l3 3 6-6' stroke='%231A1604' stroke-width='1.6' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    background-size:contain}
+  .calc-card{background:var(--bg-2);border:1px solid var(--line);border-radius:28px;padding:36px;position:relative;overflow:hidden}
+  .calc-card::before{content:"";position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(242,201,76,0.15),transparent 70%)}
+  .calc-tabs{display:flex;gap:6px;background:rgba(245,239,227,0.04);padding:5px;border-radius:999px;margin-bottom:28px;position:relative;width:fit-content}
+  .calc-tab{padding:9px 18px;border-radius:999px;font-size:13px;cursor:pointer;color:var(--cream-2);transition:all .25s;border:none;background:transparent;font-family:inherit}
+  .calc-tab.active{background:var(--cream);color:#1A1604;font-weight:500}
+  .field{margin-bottom:22px;position:relative}
+  .field label{display:block;font-size:12px;color:var(--muted);font-family:'JetBrains Mono',monospace;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:10px}
+  .field-input{width:100%;background:transparent;border:none;border-bottom:1px solid var(--line);padding:12px 0;font-size:18px;color:var(--cream);font-family:inherit;outline:none}
+  .field-input:focus{border-color:var(--sun)}
+  .slider-row{display:flex;align-items:center;gap:16px;margin-bottom:6px}
+  .slider-row .val{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144;font-weight:400;font-size:42px;color:var(--cream);letter-spacing:-0.02em;min-width:140px}
+  .slider-row .val em{color:var(--sun);font-style:italic}
+  .slider-row .val small{font-size:14px;color:var(--muted);font-family:'Inter Tight',sans-serif;margin-left:4px}
+  input[type=range]{flex:1;-webkit-appearance:none;height:2px;background:var(--line);outline:none;cursor:pointer}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--sun);box-shadow:0 0 12px rgba(242,201,76,0.6);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--sun);border:none;cursor:pointer}
+  .calc-result{margin-top:28px;padding-top:28px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .calc-result-item .lbl{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+  .calc-result-item .num{font-family:'Fraunces',serif;font-weight:400;font-size:36px;color:var(--sun);letter-spacing:-0.02em;line-height:1}
+  .calc-result-item .num small{font-size:12px;color:var(--muted);font-family:'Inter Tight',sans-serif;margin-left:4px;font-weight:400}
+  .calc-card .btn-sun{width:100%;justify-content:center;margin-top:28px;padding:16px}
+  @media(max-width:900px){.calc-grid{grid-template-columns:1fr}}
+
+  /* ====== FAQ ====== */
+  .faq{padding:120px 0;border-top:1px solid var(--line)}
+  .faq-grid{display:grid;grid-template-columns:1fr 1.6fr;gap:80px;align-items:start}
+  .faq-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line);padding:28px 0;cursor:pointer}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;gap:24px;font-family:'Fraunces',serif;font-weight:400;font-size:22px;letter-spacing:-0.01em;line-height:1.2}
+  .faq-q .plus{flex-shrink:0;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--cream-2)}
+  .faq-item.open .faq-q .plus{background:var(--sun);color:#1A1604;border-color:var(--sun);transform:rotate(45deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease, margin .35s ease;color:var(--cream-2);font-size:14.5px;line-height:1.6;max-width:560px}
+  .faq-item.open .faq-a{max-height:200px;margin-top:18px}
+  @media(max-width:900px){.faq-grid{grid-template-columns:1fr;gap:40px}}
+
+  /* ====== CTA BIG ====== */
+  .cta-big{padding:140px 0;text-align:center;border-top:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(ellipse 60% 80% at 50% 50%, rgba(242,201,76,0.15), transparent 70%)}
+  .cta-big h2{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144,"SOFT" 60;font-weight:400;font-size:clamp(48px,9vw,140px);line-height:0.92;letter-spacing:-0.035em;max-width:1100px;margin:0 auto}
+  .cta-big h2 em{font-style:italic;color:var(--sun);font-weight:300}
+  .cta-big-sub{margin-top:28px;color:var(--cream-2);font-size:17px;max-width:520px;margin-left:auto;margin-right:auto;line-height:1.5}
+  .cta-big-actions{margin-top:42px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+
+  /* ====== FOOTER ====== */
+  .footer{background:var(--bg-2);border-top:1px solid var(--line);padding:80px 0 0}
+  .footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:48px;padding-bottom:80px;border-bottom:1px solid var(--line)}
+  .footer-brand{font-family:'Fraunces',serif;font-weight:500;font-size:24px;display:flex;align-items:center;gap:10px;margin-bottom:20px}
+  .footer-tag{color:var(--cream-2);font-size:14px;line-height:1.55;max-width:280px}
+  .footer-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:20px;font-weight:400}
+  .footer-col ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .footer-col a{font-size:14px;color:var(--cream-2);transition:color .2s}
+  .footer-col a:hover{color:var(--sun)}
+  .footer-mega{font-family:'Fraunces',serif;font-variation-settings:"opsz" 144,"SOFT" 80;font-weight:300;font-size:clamp(120px,22vw,340px);line-height:0.85;letter-spacing:-0.04em;color:var(--moss);text-align:center;padding:60px 0 30px;user-select:none;overflow:hidden;white-space:nowrap}
+  .footer-mega em{font-style:italic;color:var(--sun);font-weight:300}
+  .footer-bottom{display:flex;justify-content:space-between;align-items:center;padding:24px 0;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);letter-spacing:0.08em;flex-wrap:wrap;gap:16px}
+  .footer-bottom a:hover{color:var(--sun)}
+  @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr;gap:32px}}
+  @media(max-width:600px){.footer-grid{grid-template-columns:1fr}}
+
+  /* ====== UTIL ====== */
+  .reveal{opacity:0;transform:translateY(40px);transition:opacity .9s cubic-bezier(.2,.7,.2,1), transform .9s cubic-bezier(.2,.7,.2,1)}
+  .reveal.in{opacity:1;transform:translateY(0)}
+
+  /* ====== ANIMATIONS ====== */
+  @keyframes fadeInUp{from{opacity:0;transform:translateY(50px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeInScale{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+  @keyframes slideInLeft{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes slideInRight{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+  @keyframes shimmer{0%{background-position:-200% 0}100%{background-position:200% 0}}
+  @keyframes pulse-glow{0%,100%{box-shadow:0 0 30px rgba(242,201,76,0.45)}50%{box-shadow:0 0 60px rgba(242,201,76,0.75)}}
+  @keyframes drift{0%,100%{transform:translate(0,0)}25%{transform:translate(8px,-6px)}75%{transform:translate(-6px,8px)}}
+  @keyframes char-rise{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
+  /* Hero word/line stagger */
+  .hero-h1 .line{display:block}
+  .hero-h1 .line > span{display:block;opacity:0;transform:translateY(40px);animation:char-rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .hero-h1 .line:nth-child(1) > span{animation-delay:.15s}
+  .hero-h1 .line:nth-child(2) > span{animation-delay:.30s}
+  .hero-h1 .line:nth-child(3) > span{animation-delay:.45s}
+  .hero-h1 .line:nth-child(4) > span{animation-delay:.60s}
+
+  .hero-meta{animation:fadeInUp 1s .1s both}
+  .hero-lede{animation:fadeInUp 1s .85s both}
+  .hero-actions{animation:fadeInUp 1s 1s both}
+  .hero-badge{animation:float 6s ease-in-out infinite, fadeInScale 1.2s .6s both, pulse-glow 4s ease-in-out infinite}
+
+  /* Reveal stagger for grids */
+  .reveal.in.stagger > *{animation:fadeInUp .8s cubic-bezier(.2,.7,.2,1) both}
+  .reveal.in.stagger > *:nth-child(1){animation-delay:.05s}
+  .reveal.in.stagger > *:nth-child(2){animation-delay:.15s}
+  .reveal.in.stagger > *:nth-child(3){animation-delay:.25s}
+  .reveal.in.stagger > *:nth-child(4){animation-delay:.35s}
+  .reveal.in.stagger > *:nth-child(5){animation-delay:.45s}
+
+  /* Metric numbers shimmer on reveal */
+  .metric-num{background:linear-gradient(90deg, var(--cream) 0%, var(--cream) 40%, rgba(242,201,76,.4) 50%, var(--cream) 60%, var(--cream) 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+  .metric.in-view .metric-num{animation:shimmer 2.4s ease-out 1}
+  .metric-num em{-webkit-text-fill-color:var(--sun);color:var(--sun)}
+
+  /* Service card hover */
+  .service-card{transform-origin:center}
+  .service-card .svc-visual{transition:transform .6s cubic-bezier(.2,.7,.2,1), opacity .4s}
+  .service-card:hover .svc-visual{transform:translate(-12px,-12px) rotate(-2deg) scale(1.04)}
+  .service-card .svc-title{transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .service-card:hover .svc-title{transform:translateX(6px)}
+  .service-card::after{content:"";position:absolute;inset:0;border-radius:24px;background:radial-gradient(circle 200px at var(--mx,50%) var(--my,50%), rgba(242,201,76,.06), transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+  .service-card:hover::after{opacity:1}
+
+  /* Step number count up */
+  .step{position:relative}
+  .step::before{content:"";position:absolute;top:0;left:0;width:0;height:1px;background:var(--sun);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .2s}
+  .step.in-view::before{width:100%}
+
+  /* Project hover scale */
+  .project .project-bg{transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+  .project:hover .project-bg{transform:scale(1.05)}
+  .project .project-title{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .project:hover .project-title{transform:translateY(-4px)}
+
+  /* Brand mark drift */
+  .brand-mark{animation:drift 8s ease-in-out infinite}
+
+  /* Cursor blink in calc value */
+  .slider-row .val em::after{content:"_";color:var(--sun);margin-left:2px;animation:blink 1s steps(1) infinite;opacity:.5}
+
+  /* FAQ smooth color shift */
+  .faq-item{transition:padding-left .4s}
+  .faq-item:hover{padding-left:8px}
+  .faq-item:hover .faq-q{color:var(--sun)}
+
+  /* Footer mega marquee */
+  .footer-mega{animation:fadeInUp 1.2s ease-out both}
+  .footer-mega.in-view em{display:inline-block;animation:char-rise .8s .3s both, float 4s ease-in-out 1.2s infinite}
+
+  /* CTA big breathing */
+  .cta-big h2 em{display:inline-block;animation:float 5s ease-in-out infinite}
+
+  /* Ticker hover pause */
+  .ticker:hover .ticker-track{animation-play-state:paused}
+
+  /* Button ripple */
+  .btn{position:relative;overflow:hidden}
+  .btn::before{content:"";position:absolute;top:50%;left:50%;width:0;height:0;border-radius:50%;background:rgba(255,255,255,.2);transform:translate(-50%,-50%);transition:width .5s, height .5s}
+  .btn:hover::before{width:300px;height:300px}
+  .btn-sun::before{background:rgba(0,0,0,.1)}
+
+  /* Nav link underline grow */
+  .nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--sun);transition:width .3s cubic-bezier(.2,.7,.2,1)}
+  .nav-links a:hover::after{width:100%}
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============= NAV ============= -->
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="brand-mark"></span>
+      <span>SOLARA</span>
+    </a>
+    <div class="nav-links">
+      <a href="#servicos">Soluções</a>
+      <a href="#processo">Processo</a>
+      <a href="#projetos">Projetos</a>
+      <a href="#calc">Simulador</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <div class="nav-cta">
+      <span class="lang">PT <span>•</span> EN</span>
+      <a href="#calc" class="btn btn-sun">Simular economia →</a>
+      <button class="menu-btn" aria-label="Menu">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============= HERO ============= -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="grain"></div>
+
+  <!-- sun badge -->
+  <div class="hero-badge" aria-hidden="true">
+    <svg class="ring-text" viewBox="0 0 200 200" width="200" height="200">
+      <defs><path id="circ" d="M100,100 m-92,0 a92,92 0 1,1 184,0 a92,92 0 1,1 -184,0"/></defs>
+      <text font-family="JetBrains Mono" font-size="11" fill="#1A1604" letter-spacing="3">
+        <textPath href="#circ">ENERGIA LIMPA · ECONOMIA REAL · DESDE 2014 · </textPath>
+      </text>
+    </svg>
+    <div class="core">SOL<br>+25 anos<br><small>GARANTIA</small></div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-meta">
+      <span class="dot"></span>
+      <span class="mono">EST. 2014 — SÃO PAULO, BRASIL</span>
+      <span style="opacity:.4">/</span>
+      <span class="mono">+12.000 INSTALAÇÕES</span>
+    </div>
+
+    <h1 class="hero-h1">
+      <span class="line"><span>A energia que</span></span>
+      <span class="line"><span>vem do <em>sol</em>,</span></span>
+      <span class="line"><span><span class="ring">feita</span> para o</span></span>
+      <span class="line"><span>seu telhado.</span></span>
+    </h1>
+
+    <div class="hero-body">
+      <p class="hero-lede">
+        Projetamos, fabricamos e instalamos sistemas fotovoltaicos sob medida para residências, indústrias e fazendas em todo o Brasil. Energia limpa, contas menores, retorno em até 4 anos.
+      </p>
+      <div class="hero-actions">
+        <span class="hero-tag">→ Pronto em 14 dias úteis</span>
+        <div class="row">
+          <a href="#calc" class="btn btn-cream">Simulação gratuita</a>
+          <a href="#servicos" class="btn btn-ghost">Ver soluções</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TICKER ============= -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span class="ticker-item"><span class="star">✦</span> Energia <em>solar</em> sob medida</span>
+    <span class="ticker-item"><span class="star">✦</span> Para residências, comércios e indústrias</span>
+    <span class="ticker-item"><span class="star">✦</span> Garantia de <em>25 anos</em></span>
+    <span class="ticker-item"><span class="star">✦</span> Financiamento em até 96x</span>
+    <span class="ticker-item"><span class="star">✦</span> <em>Zero</em> entrada</span>
+    <!-- duplicate for seamless loop -->
+    <span class="ticker-item"><span class="star">✦</span> Energia <em>solar</em> sob medida</span>
+    <span class="ticker-item"><span class="star">✦</span> Para residências, comércios e indústrias</span>
+    <span class="ticker-item"><span class="star">✦</span> Garantia de <em>25 anos</em></span>
+    <span class="ticker-item"><span class="star">✦</span> Financiamento em até 96x</span>
+    <span class="ticker-item"><span class="star">✦</span> <em>Zero</em> entrada</span>
+  </div>
+</div>
+
+<!-- ============= METRICS ============= -->
+<section class="metrics">
+  <div class="container">
+    <div class="metrics-head reveal">
+      <div>
+        <div class="metrics-eyebrow">⌁ 01 — IMPACTO</div>
+        <h2 class="metrics-h2">Números que <em>brilham</em><br>mais que o sol.</h2>
+      </div>
+      <p class="metrics-sub">Mais de uma década gerando energia limpa, economia real e independência energética para milhares de famílias e empresas brasileiras.</p>
+    </div>
+    <div class="metrics-grid reveal stagger">
+      <div class="metric">
+        <span class="metric-tag">[01]</span>
+        <div class="metric-num"><em><span data-target="12">0</span></em>k<small>+</small></div>
+        <div class="metric-label">Sistemas instalados em todo território nacional</div>
+      </div>
+      <div class="metric">
+        <span class="metric-tag">[02]</span>
+        <div class="metric-num"><span data-target="340">0</span><small>MW</small></div>
+        <div class="metric-label">Potência total instalada e monitorada em tempo real</div>
+      </div>
+      <div class="metric">
+        <span class="metric-tag">[03]</span>
+        <div class="metric-num"><em>R$</em><span data-target="1.8">0</span><small>bi</small></div>
+        <div class="metric-label">Economizados pelos nossos clientes na conta de luz</div>
+      </div>
+      <div class="metric">
+        <span class="metric-tag">[04]</span>
+        <div class="metric-num"><span data-target="98">0</span><small>%</small></div>
+        <div class="metric-label">De clientes que recomendam a SOLARA aos amigos</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= SERVICES ============= -->
+<section class="services" id="servicos">
+  <div class="container">
+    <div class="services-head reveal">
+      <div>
+        <div class="metrics-eyebrow">⌁ 02 — SOLUÇÕES</div>
+        <h2 class="metrics-h2">Soluções para <em>cada</em><br>tipo de telhado.</h2>
+      </div>
+      <p class="metrics-sub">Do apartamento ao agronegócio — projetamos sistemas fotovoltaicos que cabem no seu consumo, no seu espaço e no seu bolso.</p>
+    </div>
+
+    <div class="services-grid reveal stagger">
+      <article class="service-card wide reveal">
+        <div>
+          <div class="svc-num">01 / RESIDENCIAL</div>
+          <h3 class="svc-title">Energia <em>em casa</em>,<br>economia para sempre.</h3>
+          <p class="svc-desc">Sistemas fotovoltaicos para casas e apartamentos. Reduza até 95% da sua conta de luz, com instalação rápida e financiamento em até 96 vezes.</p>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-tags">
+            <span class="svc-tag">CASA</span><span class="svc-tag">APTO</span><span class="svc-tag">CONDOMÍNIO</span>
+          </div>
+          <div class="svc-arrow">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="svc-visual sun">RESIDENTIAL ROOF</div>
+      </article>
+
+      <article class="service-card reveal">
+        <div>
+          <div class="svc-num">02 / EMPRESARIAL</div>
+          <h3 class="svc-title">Para <em>empresas</em><br>que pensam à frente.</h3>
+          <p class="svc-desc">Reduza custos operacionais e zere a tarifa de demanda. Crédito energético, monitoramento 24/7 e ESG real para o seu negócio.</p>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-tags">
+            <span class="svc-tag">B2B</span><span class="svc-tag">ESG</span>
+          </div>
+          <div class="svc-arrow">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="svc-visual">COMMERCIAL ROOFTOP</div>
+      </article>
+
+      <article class="service-card reveal">
+        <div>
+          <div class="svc-num">03 / RURAL</div>
+          <h3 class="svc-title">Para o <em>campo</em>,<br>do alvorecer ao pôr.</h3>
+          <p class="svc-desc">Sistemas robustos para fazendas, irrigação solar e bombeamento. Linha agro com financiamento Plano Safra e suporte rural especializado.</p>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-tags">
+            <span class="svc-tag">AGRO</span><span class="svc-tag">PRONAF</span>
+          </div>
+          <div class="svc-arrow">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="svc-visual rust">FIELD INSTALLATION</div>
+      </article>
+
+      <article class="service-card reveal">
+        <div>
+          <div class="svc-num">04 / ARMAZENAMENTO</div>
+          <h3 class="svc-title">Baterias<br>para a <em>noite</em>.</h3>
+          <p class="svc-desc">Sistemas híbridos com baterias de lítio. Energia mesmo quando falta luz — autonomia, segurança e tranquilidade total.</p>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-tags">
+            <span class="svc-tag">LiFePO4</span><span class="svc-tag">BACKUP</span>
+          </div>
+          <div class="svc-arrow">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="svc-visual">BATTERY MODULE</div>
+      </article>
+
+      <article class="service-card wide reveal">
+        <div>
+          <div class="svc-num">05 / O&amp;M</div>
+          <h3 class="svc-title">Operação &amp; manutenção<br>com olhar <em>humano</em>.</h3>
+          <p class="svc-desc">Limpeza de painéis, inspeções termográficas, monitoramento remoto e relatórios mensais — sua usina rendendo o máximo, ano após ano.</p>
+        </div>
+        <div class="svc-foot">
+          <div class="svc-tags">
+            <span class="svc-tag">MONITOR 24/7</span><span class="svc-tag">SLA 4H</span><span class="svc-tag">RELATÓRIO MENSAL</span>
+          </div>
+          <div class="svc-arrow">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 14L14 4M14 4H6M14 4v8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+        </div>
+        <div class="svc-visual sun">DASHBOARD UI</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PROCESS ============= -->
+<section class="process" id="processo">
+  <div class="container">
+    <div class="process-head reveal">
+      <div>
+        <div class="metrics-eyebrow" style="color:var(--sun)">⌁ 03 — PROCESSO</div>
+        <h2 class="metrics-h2">Da consulta<br>ao <em>primeiro</em> kWh.</h2>
+      </div>
+      <p class="metrics-sub">Um processo claro, sem surpresas e com prazos garantidos. Você acompanha cada etapa pelo nosso app — da visita técnica ao primeiro raio de sol.</p>
+    </div>
+
+    <div class="steps reveal stagger">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4 class="step-title">Diagnóstico</h4>
+        <p class="step-desc">Visita técnica gratuita, análise da conta de luz e estudo solar do seu telhado em até 48h.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4 class="step-title">Projeto</h4>
+        <p class="step-desc">Engenharia personalizada, simulação 3D, escolha de equipamentos e proposta transparente.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4 class="step-title">Instalação</h4>
+        <p class="step-desc">Equipe própria certificada, instalação em 1–3 dias e homologação junto à concessionária.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04</div>
+        <h4 class="step-title">Geração</h4>
+        <p class="step-desc">Sua usina conectada, app de monitoramento ativo e suporte 24/7 pelos próximos 25 anos.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= PROJECTS ============= -->
+<section class="showcase" id="projetos">
+  <div class="container">
+    <div class="showcase-head reveal">
+      <div>
+        <div class="metrics-eyebrow">⌁ 04 — PROJETOS</div>
+        <h2 class="metrics-h2">Histórias de quem<br>já <em>colhe sol</em>.</h2>
+      </div>
+      <a href="#" class="btn btn-ghost">Ver todos os projetos →</a>
+    </div>
+    <div class="projects reveal stagger">
+      <div class="project reveal">
+        <div class="project-bg"></div>
+        <span class="project-tag">★ Fazenda Aurora · Goiás</span>
+        <span class="project-placeholder">PROJECT IMAGE — fazenda com painéis solares</span>
+        <h3 class="project-title">450 kWp irrigando<br>2.300 hectares de soja<br>sem tarifa de pico.</h3>
+        <div class="project-meta">
+          <span>2024</span><span>RURAL</span><span>R$ 2.4M ECON.</span>
+        </div>
+      </div>
+      <div class="project alt reveal">
+        <div class="project-bg"></div>
+        <span class="project-tag">★ Família Tanaka · Curitiba</span>
+        <span class="project-placeholder">PROJECT IMAGE — casa com telhado solar</span>
+        <h3 class="project-title">Conta de luz<br>de R$840 → <em style="color:var(--sun);font-style:italic">R$48</em>.</h3>
+        <div class="project-meta">
+          <span>2025</span><span>RESIDENCIAL</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= TESTIMONIAL ============= -->
+<section class="testi">
+  <div class="container">
+    <div class="testi-grid">
+      <div class="testi-img reveal">
+        <span class="testi-img-tag">CLIENTE 2024</span>
+      </div>
+      <div class="reveal">
+        <div class="metrics-eyebrow">⌁ DEPOIMENTO</div>
+        <span class="testi-mark">"</span>
+        <p class="testi-quote">A SOLARA não vendeu placa — ela me devolveu o <em>controle</em> da minha conta de luz. Em 3 anos pago o sistema; depois disso, é energia <em>de graça</em> por mais duas décadas.</p>
+        <div class="testi-author">
+          <div class="avatar"></div>
+          <div>
+            <div class="testi-name">André Camargo</div>
+            <div class="testi-role">PRODUTOR RURAL · GO · 312 KWP</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CALCULATOR ============= -->
+<section class="calc" id="calc">
+  <div class="container">
+    <div class="calc-grid">
+      <div class="reveal">
+        <div class="metrics-eyebrow">⌁ 05 — SIMULADOR</div>
+        <h2 class="calc-h2">Quanto você pode<br><em>economizar</em>?</h2>
+        <p class="calc-sub">Simule em 30 segundos. Você descobre seu potencial de geração, tempo de retorno e financiamento ideal — sem cadastro, sem ligação chata depois.</p>
+        <ul class="calc-list">
+          <li>Cálculo baseado na sua região e consumo real</li>
+          <li>Projeção de 25 anos com inflação tarifária</li>
+          <li>Opções de financiamento de 6 bancos parceiros</li>
+          <li>PDF detalhado enviado por e-mail (opcional)</li>
+        </ul>
+      </div>
+
+      <div class="calc-card reveal">
+        <div class="calc-tabs">
+          <button class="calc-tab active" data-tab="res">Residencial</button>
+          <button class="calc-tab" data-tab="com">Comercial</button>
+          <button class="calc-tab" data-tab="rur">Rural</button>
+        </div>
+
+        <div class="field">
+          <label>Conta de luz mensal</label>
+          <div class="slider-row">
+            <span class="val">R$ <em id="bill-val">650</em></span>
+            <input type="range" id="bill" min="200" max="5000" value="650" step="50">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Estado / Região</label>
+          <input class="field-input" type="text" value="São Paulo (SP)" />
+        </div>
+
+        <div class="field">
+          <label>Tipo de telhado</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+            <button class="svc-tag" style="cursor:pointer;background:var(--sun);color:#1A1604;border-color:var(--sun)">Cerâmico</button>
+            <button class="svc-tag" style="cursor:pointer">Metálico</button>
+            <button class="svc-tag" style="cursor:pointer">Laje</button>
+            <button class="svc-tag" style="cursor:pointer">Solo</button>
+          </div>
+        </div>
+
+        <div class="calc-result">
+          <div class="calc-result-item">
+            <div class="lbl">Economia/mês</div>
+            <div class="num">R$ <span id="r-month">585</span></div>
+          </div>
+          <div class="calc-result-item">
+            <div class="lbl">Retorno</div>
+            <div class="num"><span id="r-back">3.8</span><small>anos</small></div>
+          </div>
+          <div class="calc-result-item">
+            <div class="lbl">Sistema indicado</div>
+            <div class="num"><span id="r-kwp">5.2</span><small>kWp</small></div>
+          </div>
+          <div class="calc-result-item">
+            <div class="lbl">CO₂ evitado/ano</div>
+            <div class="num"><span id="r-co2">3.1</span><small>ton</small></div>
+          </div>
+        </div>
+
+        <button class="btn btn-sun">Receber proposta detalhada →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FAQ ============= -->
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="faq-grid">
+      <div class="reveal">
+        <div class="metrics-eyebrow">⌁ 06 — DÚVIDAS</div>
+        <h2 class="metrics-h2">Pergun-<br>tas <em>frequentes</em>.</h2>
+        <p class="metrics-sub" style="margin-top:32px">Não achou sua dúvida? Fale com um especialista no WhatsApp — tempo médio de resposta: 4 minutos.</p>
+        <a href="#" class="btn btn-ghost" style="margin-top:24px">Falar no WhatsApp →</a>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item open">
+          <div class="faq-q">Em quanto tempo o sistema se paga?<span class="plus">+</span></div>
+          <div class="faq-a">No Brasil, o retorno médio fica entre 3 e 5 anos, dependendo da sua região, consumo e tarifa local. Após o payback, você gera energia gratuita pelos 20 anos restantes da garantia dos painéis.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Funciona em dias nublados?<span class="plus">+</span></div>
+          <div class="faq-a">Sim — os painéis funcionam com luz difusa, gerando entre 10% e 25% da capacidade nominal em dias nublados. O dimensionamento já considera a média anual da sua região.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">E quando falta luz na rua?<span class="plus">+</span></div>
+          <div class="faq-a">Sistemas tradicionais on-grid desligam por segurança. Para autonomia em quedas de energia, oferecemos sistemas híbridos com baterias de lítio (linha 04 — Armazenamento).</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Quais as garantias?<span class="plus">+</span></div>
+          <div class="faq-a">Painéis: 25 anos de geração. Inversores: 10 anos. Estrutura: 12 anos. Mão de obra SOLARA: 5 anos. Tudo registrado em contrato e seguro associado.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Posso financiar?<span class="plus">+</span></div>
+          <div class="faq-a">Sim — em até 96x sem entrada, com 6 bancos parceiros (BV, Santander, Sicredi, BNDES, Banco do Brasil e Galápagos Capital). A parcela costuma ser menor que a economia gerada.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============= CTA BIG ============= -->
+<section class="cta-big">
+  <div class="container">
+    <h2>Seu telhado já é<br>uma <em>usina</em> — só<br>falta acendê-la.</h2>
+    <p class="cta-big-sub">Visita técnica gratuita, projeto em 48h e instalação em 14 dias. Comece agora.</p>
+    <div class="cta-big-actions">
+      <a href="#calc" class="btn btn-sun">Simular minha economia →</a>
+      <a href="#" class="btn btn-ghost">Falar com especialista</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============= FOOTER ============= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><span class="brand-mark"></span>SOLARA</div>
+        <p class="footer-tag">Energia solar projetada e instalada por gente que ama o sol — e respeita o seu bolso. CNPJ 32.114.778/0001-44.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Empresa</h4>
+        <ul>
+          <li><a href="#">Sobre</a></li>
+          <li><a href="#">Manifesto</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Imprensa</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Soluções</h4>
+        <ul>
+          <li><a href="#">Residencial</a></li>
+          <li><a href="#">Empresarial</a></li>
+          <li><a href="#">Rural</a></li>
+          <li><a href="#">Armazenamento</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="#">contato@solara.com.br</a></li>
+          <li><a href="#">+55 11 4002-8922</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">LinkedIn</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-mega">SOL<em>A</em>RA</div>
+    <div class="footer-bottom container" style="padding-left:0;padding-right:0">
+      <div>© 2026 SOLARA ENERGIA SOLAR · TODOS OS DIREITOS RESERVADOS</div>
+      <div style="display:flex;gap:24px"><a href="#">PRIVACIDADE</a><a href="#">TERMOS</a><a href="#">COOKIES</a></div>
+    </div>
+  </div>
+</footer>
+
+<!-- ============= TWEAKS ============= -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+
+<!-- ============= INTERACTIONS ============= -->
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.addEventListener('click', () => item.classList.toggle('open'));
+  });
+
+  // Calc tabs
+  document.querySelectorAll('.calc-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.calc-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+    });
+  });
+
+  // Roof type select
+  document.querySelectorAll('.calc .field .svc-tag').forEach(t => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.calc .field .svc-tag').forEach(o => {
+        o.style.background = '';
+        o.style.color = '';
+        o.style.borderColor = '';
+      });
+      t.style.background = 'var(--sun)';
+      t.style.color = '#1A1604';
+      t.style.borderColor = 'var(--sun)';
+    });
+  });
+
+  // Slider
+  const bill = document.getElementById('bill');
+  const billVal = document.getElementById('bill-val');
+  const rMonth = document.getElementById('r-month');
+  const rBack = document.getElementById('r-back');
+  const rKwp = document.getElementById('r-kwp');
+  const rCo2 = document.getElementById('r-co2');
+  function update(){
+    const v = +bill.value;
+    billVal.textContent = v.toLocaleString('pt-BR');
+    rMonth.textContent = Math.round(v * 0.9).toLocaleString('pt-BR');
+    rKwp.textContent = (v / 125).toFixed(1);
+    rBack.textContent = (3.2 + (5000-v)/5000 * 1.5).toFixed(1);
+    rCo2.textContent = (v / 210).toFixed(1);
+  }
+  bill.addEventListener('input', update);
+  update();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in');
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // Metric & step in-view (for shimmer + line)
+  const ioView = new IntersectionObserver((entries) => {
+    entries.forEach(e => e.isIntersecting && e.target.classList.add('in-view'));
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.metric, .step, .footer-mega').forEach(el => ioView.observe(el));
+
+  // Count up metric numbers
+  function countUp(el, target, duration=1600, suffix=''){
+    const isFloat = String(target).includes('.');
+    const start = performance.now();
+    const from = 0;
+    function step(now){
+      const t = Math.min(1, (now - start)/duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      const v = from + (target - from) * eased;
+      el.textContent = isFloat ? v.toFixed(1) : Math.floor(v).toLocaleString('pt-BR');
+      if (t < 1) requestAnimationFrame(step);
+      else el.textContent = isFloat ? target.toFixed(1) : target.toLocaleString('pt-BR') ;
+    }
+    requestAnimationFrame(step);
+  }
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !e.target.dataset.counted){
+        e.target.dataset.counted = '1';
+        const target = parseFloat(e.target.dataset.target);
+        countUp(e.target, target, 1800);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => countIo.observe(el));
+
+  // Magnetic glow on service cards (cursor tracking)
+  document.querySelectorAll('.service-card').forEach(card => {
+    card.addEventListener('mousemove', (ev) => {
+      const r = card.getBoundingClientRect();
+      const mx = ((ev.clientX - r.left) / r.width) * 100;
+      const my = ((ev.clientY - r.top) / r.height) * 100;
+      card.style.setProperty('--mx', mx + '%');
+      card.style.setProperty('--my', my + '%');
+    });
+  });
+
+  // Hero badge parallax
+  const badge = document.querySelector('.hero-badge');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    if (badge && y < 800){
+      badge.style.transform = `translateY(${y * 0.18}px)`;
+    }
+  }, { passive: true });
+
+  // Nav background on scroll
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 40 ? 'rgba(14,15,12,0.92)' : 'rgba(14,15,12,0.65)';
+  }, { passive: true });
+</script>
+
+<!-- ============= TWEAKS PANEL ============= -->
+<div id="tweaks-root"></div>
+<script type="text/babel">
+const SOLARA_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accentHue": 90,
+  "accentName": "Amarelo Sol",
+  "darkness": 100,
+  "heroStyle": "Editorial",
+  "showBadge": true,
+  "tickerSpeed": 50,
+  "headlineVariant": "A energia que vem do sol"
+}/*EDITMODE-END*/;
+
+const ACCENTS = {
+  "Amarelo Sol":  { sun:"#F2C94C", sun2:"#E8A93A" },
+  "Laranja":      { sun:"#F09040", sun2:"#D87223" },
+  "Verde Lima":   { sun:"#C4D63B", sun2:"#9CB126" },
+  "Coral":        { sun:"#F2785C", sun2:"#D85540" },
+  "Cobre":        { sun:"#D9A05B", sun2:"#B07832" }
+};
+
+const HEADLINES = {
+  "A energia que vem do sol": ['A energia que', 'vem do <em>sol</em>,', '<span class="ring">feita</span> para o', 'seu telhado.'],
+  "Energia limpa, conta enxuta": ['Energia <em>limpa</em>,', 'conta de luz', '<span class="ring">enxuta</span>.', 'Para sempre.'],
+  "O sol é seu sócio agora": ['O <em>sol</em> é seu', '<span class="ring">sócio</span>', 'a partir de', 'agora.']
+};
+
+function wrapLines(lines){
+  return lines.map(l => `<span class="line"><span>${l}</span></span>`).join('');
+}
+
+function App(){
+  const { TweaksPanel, useTweaks, TweakSection, TweakSlider, TweakToggle, TweakRadio, TweakSelect } = window.TweaksPanel || {};
+  if (!TweaksPanel) return null;
+  const [tweaks, setTweak] = useTweaks(SOLARA_DEFAULTS);
+
+  React.useEffect(() => {
+    const r = document.documentElement;
+    const a = ACCENTS[tweaks.accentName] || ACCENTS["Amarelo Sol"];
+    r.style.setProperty('--sun', a.sun);
+    r.style.setProperty('--sun-2', a.sun2);
+
+    // darkness
+    const d = tweaks.darkness;
+    if (d < 50) {
+      r.style.setProperty('--bg', '#F5EFE3');
+      r.style.setProperty('--bg-2', '#EDE5D2');
+      r.style.setProperty('--cream', '#0E0F0C');
+      r.style.setProperty('--cream-2', '#2A3A2C');
+      r.style.setProperty('--line', 'rgba(14,15,12,0.14)');
+      r.style.setProperty('--line-2', 'rgba(14,15,12,0.07)');
+      r.style.setProperty('--muted', 'rgba(14,15,12,0.55)');
+    } else {
+      r.style.setProperty('--bg', '#0E0F0C');
+      r.style.setProperty('--bg-2', '#14160F');
+      r.style.setProperty('--cream', '#F5EFE3');
+      r.style.setProperty('--cream-2', '#E8E0CD');
+      r.style.setProperty('--line', 'rgba(245,239,227,0.14)');
+      r.style.setProperty('--line-2', 'rgba(245,239,227,0.07)');
+      r.style.setProperty('--muted', 'rgba(245,239,227,0.55)');
+    }
+
+    // ticker
+    document.querySelectorAll('.ticker-track').forEach(el => {
+      el.style.animationDuration = tweaks.tickerSpeed + 's';
+    });
+
+    // badge
+    const badge = document.querySelector('.hero-badge');
+    if (badge) badge.style.display = tweaks.showBadge ? 'flex' : 'none';
+
+    // headline
+    const h1 = document.querySelector('.hero-h1');
+    if (h1 && HEADLINES[tweaks.headlineVariant]) {
+      h1.innerHTML = wrapLines(HEADLINES[tweaks.headlineVariant]);
+      // re-trigger animation
+      h1.querySelectorAll('.line > span').forEach(s => {
+        s.style.animation = 'none';
+        void s.offsetWidth;
+        s.style.animation = '';
+      });
+    }
+
+    // hero style
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      if (tweaks.heroStyle === 'Minimal') {
+        hero.querySelector('.hero-grid').style.opacity = '0';
+        hero.querySelector('.grain').style.opacity = '0.2';
+      } else if (tweaks.heroStyle === 'Maximal') {
+        hero.querySelector('.hero-grid').style.opacity = '1';
+        hero.querySelector('.grain').style.opacity = '0.8';
+      } else {
+        hero.querySelector('.hero-grid').style.opacity = '';
+        hero.querySelector('.grain').style.opacity = '';
+      }
+    }
+  }, [tweaks]);
+
+  return (
+    <TweaksPanel title="Tweaks" subtitle="SOLARA · Landing">
+      <TweakSection title="Cor de acento">
+        <TweakSelect
+          label="Paleta"
+          value={tweaks.accentName}
+          options={Object.keys(ACCENTS)}
+          onChange={(v) => setTweak('accentName', v)}
+        />
+      </TweakSection>
+      <TweakSection title="Hero">
+        <TweakSelect
+          label="Headline"
+          value={tweaks.headlineVariant}
+          options={Object.keys(HEADLINES)}
+          onChange={(v) => setTweak('headlineVariant', v)}
+        />
+        <TweakRadio
+          label="Estilo"
+          value={tweaks.heroStyle}
+          options={['Minimal', 'Editorial', 'Maximal']}
+          onChange={(v) => setTweak('heroStyle', v)}
+        />
+        <TweakToggle
+          label="Badge solar girando"
+          value={tweaks.showBadge}
+          onChange={(v) => setTweak('showBadge', v)}
+        />
+      </TweakSection>
+      <TweakSection title="Tema & Movimento">
+        <TweakSlider
+          label="Modo escuro"
+          value={tweaks.darkness}
+          min={0} max={100} step={100}
+          onChange={(v) => setTweak('darkness', v)}
+        />
+        <TweakSlider
+          label="Velocidade ticker (s)"
+          value={tweaks.tickerSpeed}
+          min={20} max={120} step={5}
+          onChange={(v) => setTweak('tickerSpeed', v)}
+        />
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+const root = ReactDOM.createRoot(document.getElementById('tweaks-root'));
+root.render(<App />);
+</script>
+
+</body>
+</html>
